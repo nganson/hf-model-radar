@@ -1,0 +1,84 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HF Model Radar — Tuần san thị trường model mở trên Hugging Face</title>
+<meta name="description" content="Bản tin tuần tuyển chọn ~180 model AI mở trên Hugging Face theo 18 lĩnh vực: tân binh, tăng hạng, bứt tải, phân tích theo tiêu chí từng ngành.">
+<style>
+:root{--acc:var(--accent,#5457d6);--fg:var(--foreground,#17191e);--mu:var(--muted-foreground,#6d7280);--bd:var(--border,#e6e8ec)}
+*{box-sizing:border-box}
+body{margin:0;padding:34px 38px;max-width:980px;font:14px/1.6 'Courier New',ui-monospace,monospace;color:var(--fg);background:transparent}
+a{color:inherit;text-decoration:none}
+.mast{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid var(--fg);padding-bottom:12px}
+.logo{font-size:22px;font-weight:800;letter-spacing:.16em}
+.logo em{font-style:normal;color:var(--acc)}
+.mast .r{font-size:12px;color:var(--mu);text-align:right;line-height:1.6}
+.mast .r b{color:var(--fg)}
+.eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:color-mix(in srgb,var(--acc) 80%,var(--fg));font-weight:750}
+.hero{padding:30px 0 22px;border-bottom:1px solid var(--bd)}
+.hero h1{font-size:33px;line-height:1.13;margin:10px 0 8px;font-weight:760;letter-spacing:-.014em}
+.hero h1 a:hover{color:var(--acc)}
+.hero .deck{max-width:66ch;color:var(--mu);font-size:14px}
+.hero .slug{font-family:ui-monospace,Consolas,monospace;font-size:12px;background:color-mix(in srgb,var(--fg) 5%,transparent);padding:2px 7px;border-radius:6px;color:var(--fg)}
+.cta{display:inline-block;margin-top:16px;font-weight:700;font-size:13.5px;color:var(--acc);border:1.5px solid var(--acc);border-radius:10px;padding:9px 18px;transition:.15s}
+.cta:hover{background:var(--acc);color:#fff}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--bd)}
+.stats .st{padding:18px 14px;border-left:1px solid var(--bd)}
+.stats .st:first-child{border-left:none}
+.st .n{font-size:27px;font-weight:760;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.st .l{font-size:10.5px;color:var(--mu);letter-spacing:.08em;text-transform:uppercase;margin-top:2px;min-height:26px;line-height:1.25}
+.sec{display:flex;align-items:baseline;gap:13px;border-bottom:2px solid var(--fg);margin:40px 0 6px;padding-bottom:6px}
+.sec h2{font-size:19px;margin:0;font-weight:760;letter-spacing:-.005em}
+.sec .sub{margin-left:auto;font-size:11.5px;color:var(--mu)}
+.issue{display:grid;grid-template-columns:88px 1fr 24px;gap:22px;padding:22px 6px;border-bottom:1px solid var(--bd);align-items:start;transition:.15s}
+.issue:hover{background:color-mix(in srgb,var(--acc) 4%,transparent)}
+.ino{font-size:42px;font-weight:800;letter-spacing:-.02em;color:transparent;-webkit-text-stroke:1.3px color-mix(in srgb,var(--fg) 62%,transparent);line-height:1;font-variant-numeric:tabular-nums;text-align:center;padding-top:26px}
+.issue:hover .ino{-webkit-text-stroke:1.3px var(--acc)}
+.imeta{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mu);font-weight:700}
+.ititle{font-size:17.5px;font-weight:730;margin:5px 0 3px;letter-spacing:-.006em}
+.ideck{font-size:13px;color:var(--mu);max-width:62ch;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.itags{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px;max-height:24px;overflow:hidden}
+.tag{font-size:10.5px;font-weight:700;letter-spacing:.05em;border-radius:99px;padding:2px 9px;white-space:nowrap}
+.tag.f{background:color-mix(in srgb,var(--acc) 10%,transparent);color:var(--acc)}
+.tag.n{color:#147a52;background:rgba(30,165,108,.13)}
+.tag.o{color:#b12529;background:rgba(229,72,77,.11)}
+.tag.base{color:var(--mu);background:color-mix(in srgb,var(--fg) 6%,transparent)}
+.igoto{align-self:center;font-size:20px;color:var(--mu);transition:.15s;text-align:center}
+.issue:hover .igoto{color:var(--acc);transform:translateX(4px)}
+.issue:focus-visible,.cta:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:8px}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:18px;font-size:13px;color:var(--mu)}
+.about h3{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--fg);margin:0 0 6px}
+.colophon{margin-top:34px;border-top:2px solid var(--fg);padding-top:10px;font-size:11.4px;color:var(--mu);display:flex;justify-content:space-between;gap:20px}
+@media(max-width:700px){.issue{grid-template-columns:54px 1fr}.ino{font-size:26px;padding-top:30px}.stats{grid-template-columns:repeat(2,1fr)}.about{grid-template-columns:1fr}.igoto{display:none}}
+</style></head><body>
+<header class="mast"><div class="logo">HF MODEL<em>·</em>RADAR</div>
+<div class="r"><b>Tuần san</b> — phát hành Thứ Hai 08:00 (GMT+7)<br>18 lĩnh vực · ~180 model mỗi số · dữ liệu Hugging Face Hub API</div></header>
+
+<section class="hero"><div class="eyebrow">Số mới nhất — 02 · 03/12/2026</div>
+<h1><a href="issues/2026-12-03.html">Nemotron-Labs-Image-30B-A3B — tân binh dẫn sóng Sinh ảnh</a></h1>
+<div class="deck"><span class="slug">nvidia/Nemotron-Labs-Image-30B-A3B</span> · tân binh mạnh nhất tuần — vừa lọt bảng đã dẫn dắt thảo luận · 4 mục lớn: Đa phương thức, LLM, Sửa ảnh / Edit / Super-resolution, Sinh ảnh</div>
+<a class="cta" href="issues/2026-12-03.html">Đọc số 02 →</a>
+</section>
+<div class="stats"><div class="st"><div class="n">14</div><div class="l">tân binh</div></div><div class="st"><div class="n">18</div><div class="l">model nóng (trend ≥100)</div></div><div class="st"><div class="n">180</div><div class="l">model vào bảng theo dõi</div></div><div class="st"><div class="n">261.8M</div><div class="l">lượt tải/30 ngày của bảng</div></div></div>
+
+<div class="sec"><h2>Danh mục số báo</h2><span class="sub">2 số đã phát hành</span></div>
+<a class="issue" href="issues/2026-12-03.html" aria-label="Mở số 02">
+<div class="ino">02</div>
+<div><div class="imeta">Phát hành 03/12/2026 · Kỳ dữ liệu 02/12/2026 → 03/12/2026</div>
+<div class="ititle">Nemotron-Labs-Image-30B-A3B — Sinh ảnh</div>
+<div class="ideck">tân binh mạnh nhất tuần — vừa lọt bảng đã dẫn dắt thảo luận · Toàn số: Đa phương thức, LLM, Sửa ảnh / Edit / Super-resolution, Sinh ảnh</div>
+<div class="itags"><span class="tag n">+14 tân binh</span><span class="tag n">↗1 tăng hạng</span><span class="tag o">−14 rời bảng</span><span class="tag f">FEATURES: Đa phương thức, LLM, Sửa ảnh / Edit / Super-resolution</span></div></div>
+<div class="igoto">→</div></a><a class="issue" href="issues/2026-12-02.html" aria-label="Mở số 01">
+<div class="ino">01</div>
+<div><div class="imeta">Phát hành 02/12/2026 · Số nền tảng, làm mốc so sánh</div>
+<div class="ititle">Ergo — LLM</div>
+<div class="ideck">điểm trend (likes/7 ngày) cao nhất toàn bản tin · Toàn số: Đa phương thức, LLM, Sửa ảnh / Edit / Super-resolution, Embeddings</div>
+<div class="itags"><span class="tag base">số nền tảng · theo dõi 180 model</span><span class="tag f">FEATURES: Đa phương thức, LLM, Sửa ảnh / Edit / Super-resolution</span></div></div>
+<div class="igoto">→</div></a>
+
+<div class="sec"><h2>Đọc radar thế nào</h2></div>
+<div class="about">
+<div><h3>Tín hiệu trên Hub</h3>Tải/30 ngày = áp dụng thực tế (mirror GGUF có thể thổi phồng) · Likes = danh tiếng tích lùy · Trend/7 ngày = độ nóng phát hành — buzz chưa chắc là benchmark. Model card tự khai cần đối chiếu Open LLM Leaderboard, MTEB, Arena Elo.</div>
+<div><h3>Phương pháp</h3>Mỗi số là snapshot 18 nhóm pipeline (top 15 × 3 sort), hợp nhất bản lượng tử hoá, loại fork chưa kiểm chứng. Heat index = Σtrend + Σtải/2M quyết định 4 mục FEATURES. Bảng không xếp hạng chất lượng — chốt lựa chọn bằng PoC trên tác vụ nghiệp vụ thật.</div>
+</div>
+
+<div class="colophon"><span>© 2026 HF Model Radar · từ số nền tảng 02/12/2026</span><span>Nguồn: huggingface.co/api</span></div>
+</body></html>
